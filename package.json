@@ -1,0 +1,58 @@
+{
+  "name": "@argszero/dsh-windows-remote-bash",
+  "version": "0.1.0",
+  "description": "Give a Windows host the bash tool while a remote execution host is registered. The shipped presets disable tool-bash on Windows, so a Windows Session that targets a remote POSIX execution host cannot call bash although tool-bash's remote path runs there. This plugin mounts @deepseek-ai/dsh-tool-bash itself while at least one eligible execution host is registered, and refuses a bash call that would still run on the local PowerShell host. Answers discussion #16578.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "dsh": ">=0.4.0-alpha.1 <0.4.1-0"
+  },
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/index.d.ts",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/argszero/dsh-windows-remote-bash.git"
+  },
+  "homepage": "https://github.com/argszero/dsh-windows-remote-bash#readme",
+  "bugs": {
+    "url": "https://github.com/argszero/dsh-windows-remote-bash/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "cordis",
+    "plugin",
+    "windows",
+    "bash",
+    "execution-host",
+    "remote"
+  ],
+  "scripts": {
+    "test": "node --test \"test/*.spec.mjs\""
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tool-bash": ">=0.4.0-alpha.1 <0.4.1-0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "^4.2.2-alpha.3"
+  }
+}

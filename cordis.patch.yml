@@ -1,0 +1,4 @@
+# One row: the plugin installs itself on the execHosts registry.
+- insert:
+    - id: windows-remote-bash
+      name: '@argszero/dsh-windows-remote-bash'
